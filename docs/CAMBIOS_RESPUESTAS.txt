@@ -1,0 +1,39 @@
+ESPROUND.PAK ACTUALIZADO (version completa)
+==========================================
+Incluye: las 13 correcciones de respuestas desactualizadas (abajo; la de Microsoft queda sustituida por una pregunta nueva)
+y las 804 preguntas sustituidas por otras actuales (lista completa en TODAS_LAS_PREGUNTAS_NUEVAS.csv:
+pregunta antigua -> pregunta nueva, con la respuesta correcta y las 3 incorrectas).
+Comprobado: solo cambian esas preguntas; el resto del archivo queda igual.
+
+CAMBIOS EN ESPROUND.PAK  (13 cambios; datos actualizados a noviembre de 2026)
+=================================================================
+Solo se han cambiado las RESPUESTAS; el texto de cada pregunta es el original.
+La respuesta correcta sigue siendo la PRIMERA de la lista. Cada pregunta se ha cambiado
+en todas las rondas donde aparece (113 bloques en total).
+
+ 1. Monumento mas visitado de Espana ........ LA ALHAMBRA -> LA SAGRADA FAMILIA (4,8 M de visitas en 2025; Alhambra 4a)
+ 2. Pais mas grande de Africa ................ SUDAN -> ARGELIA (Sudan se dividio en 2011)
+ 3. Prueba de atletismo olimpico de mayor recorrido: 50 KM MARCHA -> MARATON (el 50 km marcha se elimino)
+ 4. Campeonatos del mundo de baloncesto de EE.UU.: 3 -> 5 (2010 y 2014)
+ 5. Paises campeones del mundo de futbol ...... 7 -> 8 (Espana 2010; en 2026 vuelve a ganar Espana, no suma pais)
+ 6. Quien esta al frente de Microsoft ......... BILL GATES -> SATYA NADELLA
+ 7. Pichichi de Liga en mas ocasiones ......... TELMO ZARRA -> LIONEL MESSI
+ 8. Maximo goleador de la Liga espanola ....... TELMO ZARRA -> LIONEL MESSI
+ 9. Pais del rascacielos mas alto de Europa ... ALEMANIA -> RUSIA (Lakhta Center, San Petersburgo, 462 m)
+10. Mayor productor mundial de motocicletas ... JAPON -> INDIA
+11. Ano del primer triunfo de Nadal en Wimbledon: 2006 -> 2008 (en 2006 perdio la final: es una CORRECCION de un error original)
+12. Ciudad de EE.UU. con circuito de F1 ....... INDIANAPOLIS -> LAS VEGAS (Indianapolis salio del calendario en 2007)
+13. Jugador con mas partidos de Liga ......... ANDONI ZUBIZARRETA -> JOAQUIN SANCHEZ
+    (ambos tienen 622, record compartido; se ha quitado Zubizarreta de las opciones para que solo haya una correcta)
+    (los numeros 10, 11 y 12 son los mas discutibles; si no te convencen, dimelo y los quito)
+
+NO TOCADAS A PROPOSITO
+  - Preguntas con anio explicito ("a fecha de 2006", "en 2006..."): siguen siendo correctas.
+  - Cuantos euros es una libra: el cambio varia cada dia.
+  - Pareja con mas
+    partidos en Mundiales (Brasil-Suecia, Alemania-Yugoslavia y Alemania-Argentina: 7 cada una),
+    seleccion de baloncesto con mas Mundiales (EE.UU. y Yugoslavia: 5 cada una): hay empate.
+  - Orden de sucesion de la familia real britanica: ahora es rey Carlos y la lista cambio mucho.
+  - Preguntas con foto, video o cancion.
+Limitaciones: no probado en el juego/PCSX2. Si el presentador lee las respuestas en voz alta,
+oiras la respuesta antigua en las preguntas cambiadas.

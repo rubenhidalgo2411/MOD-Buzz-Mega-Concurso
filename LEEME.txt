@@ -1,0 +1,17 @@
+BUZZ! EL MEGA CONCURSO (PS2, ESPANA) - MOD DE PREGUNTAS Y VOZ
+=============================================================
+
+PARA INSTALARLO (1 minuto de trabajo, unos minutos de espera):
+
+  1. Descomprime esta carpeta.
+  2. Arrastra TU ISO del juego encima de INSTALAR.bat
+     (o haz doble clic en INSTALAR.bat y pega la ruta del ISO).
+  3. Cuando acabe, junto a tu ISO tendras uno nuevo que acaba en "MOD.iso".
+     Tu ISO original no se toca.
+  4. Abre el MOD.iso en PCSX2 (deja solo ese ISO del Buzz en la carpeta de juegos
+     y arranca sin partida/estado guardado).
+
+Necesitas: Windows, unos 5 GB libres y tu ISO original de "Buzz! El Mega Concurso" (Espana).
+Si no tienes Python, INSTALAR.bat te ofrece instalarlo.
+
+Este proyecto NO incluye el juego: solo los cambios (textos y voces nuevas).

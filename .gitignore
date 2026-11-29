@@ -1,0 +1,24 @@
+# Archivos del juego (con copyright): NO subir nunca
+*.iso
+*.bin
+*.cue
+*.pak
+*.PAK
+*.pkg
+*.hdr
+*.hst
+*.rnd
+*.ndx
+
+# Audio generado (tu voz) y copias de seguridad
+*.vgp
+*.wav
+salidas_preguntas/
+salida/
+voz_referencia*/
+voces_respaldo.bin
+
+# Entornos y basura de Python
+venv*/
+__pycache__/
+*.pyc

@@ -1,0 +1,59 @@
+KIT DE VOCES PARA EL BUZZ!  (con TU voz clonada)
+==================================================
+
+QUE HACE
+  Con tu app.py y tu voz guardada, genera de golpe las 804 preguntas nuevas (sin grabar una a una),
+  las convierte al formato de audio del juego y construye un ESPSPEAK.PAK nuevo.
+  Los titulos de canciones/series en ingles los lee en ingles (con tu voz).
+
+QUE HAY EN ESTA CARPETA
+  generar_voz_propia.py   -> genera las preguntas con tu voz (usa tu app.py)
+  crear_espspeak.py       -> mete esas voces en un ESPSPEAK.PAK nuevo
+  texto_voz.py, vgpcodec.py -> ayudas (no hace falta tocarlas)
+  preguntas_a_leer.csv    -> lista de las 804 preguntas (clip;id;pregunta)
+
+PASOS
+  0) Copia TODOS estos archivos a la carpeta donde esta tu app.py (la misma).
+     Abre una terminal en esa carpeta y activa el mismo entorno de Python con el que usas app.py.
+     Ya debes tener guardada tu voz en la app (boton "Guardar esta voz").
+
+  1) PRUEBA (6 preguntas):
+         venv-voz\Scripts\python.exe generar_voz_propia.py --probar
+     NOVEDAD v2: cada trozo lo comprueba Whisper (un reconocedor de voz). Si tu voz clonada se come la primera
+     palabra, o dice otra cosa, repite con otra variante (hasta 4). La primera vez descarga Whisper (~150 MB).
+     Por pantalla ves lo que "oyo" Whisper en cada pregunta:  OK = bien,  ?? = no consiguio sacarla bien.
+     En  salidas_preguntas\pruebas\  tienes dos .wav por pregunta:
+         NUMERO.wav        -> el bueno, ya comprobado (el que ira al juego)
+         NUMERO_crudo.wav  -> la primera toma sin arreglar (para comparar: si ahi falta el principio, era XTTS)
+     Si no te gusta el timbre, cambia el audio de referencia de tu voz en la app (cuanto mas limpio y
+     expresivo, mejor) y vuelve a guardar la voz. Ritmo:  --velocidad 0.95  (o 1.05).
+     Opciones: --asr small (Whisper mas fino, mas lento) | --intentos 2 (menos repeticiones, mas rapido)
+               --sin-verificar (sin Whisper: mas rapido pero puede volver a comerse palabras)
+
+  2) GENERAR TODAS:
+         python generar_voz_propia.py
+     - Si tu voz guardada es la unica, la usa sola; si hay varias, te deja elegir (o:  --voz "NombreDeTuVoz").
+     - Con tarjeta NVIDIA tarda ~2-4 segundos por pregunta (30-50 min en total). En CPU tardara bastante mas.
+     - Puedes parar con Ctrl+C cuando quieras y volver a lanzarlo: sigue donde lo dejo.
+     - Va diciendo cuanto queda. Resultado: salidas_preguntas\vgp\ (juego) y salidas_preguntas\wav\ (para oir).
+     - Si alguna no logra salir bien tras las variantes (o sale rara de duracion), la apunta en salidas_preguntas\clips_a_revisar.txt. Escuchala en
+       \wav\ y, si esta mal, rehazla con:   venv-voz\Scripts\python.exe generar_voz_propia.py --rehacer --clips 6900009609
+       (XTTS es aleatorio: al repetirla suele salir bien).
+
+  3) CREAR EL ESPSPEAK.PAK (con el ISO original montado como D:):
+         python crear_espspeak.py
+     Crea  salida\ESPSPEAK.PAK  (~600 MB libres). No toca el original.
+     Si falta alguna voz, deja esa pregunta en silencio (o usa una voz de respaldo si pones
+     voces_respaldo.bin en esta carpeta; ese archivo NO esta en el repositorio). Si el ISO esta en otra letra:  --origen "E:\ESP\ESPSPEAK.PAK"
+
+  4) METER LOS ARCHIVOS EN EL ISO (sin PowerISO, sin limite de tamano):
+         python parchear_iso.py --iso "C:\ruta\Buzz! El Mega Concurso (Spain).iso" --espspeak .\salida\ESPSPEAK.PAK --espround .\ESPROUND.PAK --salida "C:\ruta\Buzz NUEVO.iso"
+     Copia el ISO a uno nuevo (el original no se toca), pone los dos .PAK en el sitio de los viejos
+     y vuelve a leer el resultado para comprobarlo. Acaba con dos "OK" y "LISTO".
+     Deja SOLO el ISO nuevo en la carpeta de PCSX2 (si no, es facil abrir el equivocado) y arranca
+     sin estado guardado.
+
+NOTAS
+  - Solo cambian las 804 preguntas nuevas; el resto del juego (y las demas voces del presentador) queda igual.
+  - Tras el cambio, las preguntas nuevas las leeras tu en lugar del presentador original.
+  - Si PCSX2 diera problemas con alguna voz, dime el numero de clip y la rehacemos.

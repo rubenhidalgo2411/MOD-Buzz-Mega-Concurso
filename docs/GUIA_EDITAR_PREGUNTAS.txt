@@ -1,0 +1,76 @@
+EDITAR LAS PREGUNTAS DE BUZZ! (PS2, version espanola)  -  guia rapida
+=====================================================================
+
+Que hace buzztool.py
+  Saca todas las preguntas/respuestas de ESPROUND.PAK a archivos de texto que puedes
+  editar con el Bloc de notas, y despues crea un ESPROUND.PAK nuevo con tus cambios.
+  Solo se pueden EDITAR textos que ya existen (no anadir ni quitar preguntas).
+
+Necesitas Python (gratis). Si no lo tienes: abre PowerShell y escribe
+      winget install Python.Python.3.12
+  (o descargalo de python.org). Cierra y abre PowerShell despues.
+
+PASOS (en PowerShell, dentro de la carpeta donde pongas buzztool.py y ESPROUND.PAK)
+  1) Exportar los textos:
+        python buzztool.py exportar ESPROUND.PAK textos
+     Crea la carpeta "textos" con unos 75 archivos .txt y un INDICE.txt.
+
+  2) Encontrar una pregunta que has visto en el juego:
+        python buzztool.py buscar ESPROUND.PAK "sagrada familia"
+     Te dice en que archivo(s) y bloque esta. OJO: la misma pregunta suele estar
+     REPETIDA en varios archivos (rondas distintas). Para que cambie en todas las
+     rondas, editala en todos los archivos donde salga (en el Bloc de notas: Ctrl+H no
+     busca en varios archivos; con Notepad++ o VS Code si: "Buscar en archivos").
+
+  3) Editar los .txt (Bloc de notas, guardando como UTF-8):
+       - Cada bloque es "### numero" + 5 lineas: la pregunta y 4 respuestas
+         (en lo que he visto, la 1a respuesta es la correcta; el juego las baraja).
+       - NO borres ni anadas lineas, no toques los "###" ni las lineas en blanco.
+       - Escribe en MAYUSCULAS (el texto original no tiene minusculas). Si usas letras
+         que el juego no usa, el script se detiene y te lo dice.
+
+  4) Construir el .PAK nuevo:
+        python buzztool.py construir ESPROUND.PAK textos ESPROUND_NUEVO.PAK
+     Te muestra cada linea cambiada. Si algo esta mal, dice cual y no crea nada.
+
+  5) Meter el .PAK en el juego: en PowerISO, abre tu ISO, sustituye ESPROUND.PAK
+     (carpeta ESP) por el nuevo (con el mismo nombre) y guarda el ISO como nuevo archivo.
+     Prueba en PCSX2.
+
+PREGUNTAS CON FOTO, VIDEO O CANCION
+  Del total, unas 6.150 preguntas distintas de 5 lineas: ~4.430 son solo texto y ~1.720
+  (28%) llevan una marca interna de "multimedia" (foto, video o cancion). Estan mezcladas
+  en TODAS las tablas, no solo en las que se llaman _pic o _vid, asi que el nombre del
+  archivo no sirve para distinguirlas.
+  - En los .txt esas preguntas salen como  "### 12 [CON FOTO/VIDEO/AUDIO]".
+  - Si cambias una, 'construir' se detiene y te lo dice (la foto no cambiaria y
+    la pregunta quedaria mal). Solo se salta con la opcion  --permitir-media.
+  - 'buscar' tambien muestra la etiqueta.
+  - Ojo: una misma frase como "DE QUE SE TRATA?" o "COMO SE LLAMA ESTE FAMOSO EDIFICIO?"
+    se repite con decenas de fotos distintas; lo que cambia es la foto y las respuestas.
+  - Esto es una DEDUCCION a partir de los datos del juego (cada pregunta tiene un id y un
+    campo "multimedia" coherente en todas las tablas, y el 88% de las marcadas dicen
+    "este/esta..."). No he visto las fotos ni los videos. Si ves en el juego una pregunta
+    con foto que NO sale marcada (o al reves), avisame.
+  - Otros formatos: FACTORFICTION (51 afirmaciones) y HIGHERLOWER (772 comparaciones) no
+    son pregunta+4 respuestas; no se como guardan sus respuestas, mejor no tocarlos.
+
+COMPROBACIONES QUE YA HICE (con tu ESPROUND.PAK)
+  - Las 118 tablas de texto se decodifican y se recodifican identicas byte a byte.
+  - exportar + construir SIN cambios da un .PAK identico al original byte a byte.
+  - Una edicion (pregunta mas larga) se relee bien y solo cambia esas tablas.
+  - NO he podido probarlo dentro del juego ni en PCSX2. Prueba primero con UN cambio
+    pequeno y guarda siempre tu ISO original.
+
+LIMITACIONES
+  - El AUDIO del presentador no cambia: si el juego dice la pregunta en voz alta,
+    oiras la antigua mientras ves la nueva (el audio esta en ESPSPEAK.PAK).
+  - No se sabe si una pregunta muy larga cabe en pantalla; la mas larga del original
+    mide 285 caracteres. El script avisa si te pasas.
+  - Preguntas con foto, video o cancion: ver la seccion de abajo.
+
+GITHUB
+  - Sube SOLO buzztool.py, este LEEME y, si quieres compartir tus cambios, un archivo
+    pequeno con las lineas que has modificado.
+  - NO subas ESPROUND.PAK, el ISO ni la carpeta "textos" completa: es el contenido
+    del juego (copyright). Ponlos en .gitignore:  *.PAK  *.iso  textos/
