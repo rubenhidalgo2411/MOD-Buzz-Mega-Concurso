@@ -1,7 +1,7 @@
 ESPROUND.PAK ACTUALIZADO (version completa)
 ==========================================
 Incluye: las 13 correcciones de respuestas desactualizadas (abajo; la de Microsoft queda sustituida por una pregunta nueva)
-y las 804 preguntas sustituidas por otras actuales (lista completa en TODAS_LAS_PREGUNTAS_NUEVAS.csv:
+y las 876 preguntas sustituidas por otras actuales (lista completa en TODAS_LAS_PREGUNTAS_NUEVAS.csv:
 pregunta antigua -> pregunta nueva, con la respuesta correcta y las 3 incorrectas).
 Comprobado: solo cambian esas preguntas; el resto del archivo queda igual.
 

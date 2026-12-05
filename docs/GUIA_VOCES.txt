@@ -2,7 +2,7 @@ KIT DE VOCES PARA EL BUZZ!  (con TU voz clonada)
 ==================================================
 
 QUE HACE
-  Con tu app.py y tu voz guardada, genera de golpe las 804 preguntas nuevas (sin grabar una a una),
+  Con tu app.py y tu voz guardada, genera de golpe las 876 preguntas nuevas (sin grabar una a una),
   las convierte al formato de audio del juego y construye un ESPSPEAK.PAK nuevo.
   Los titulos de canciones/series en ingles los lee en ingles (con tu voz).
 
@@ -10,7 +10,7 @@ QUE HAY EN ESTA CARPETA
   generar_voz_propia.py   -> genera las preguntas con tu voz (usa tu app.py)
   crear_espspeak.py       -> mete esas voces en un ESPSPEAK.PAK nuevo
   texto_voz.py, vgpcodec.py -> ayudas (no hace falta tocarlas)
-  preguntas_a_leer.csv    -> lista de las 804 preguntas (clip;id;pregunta)
+  preguntas_a_leer.csv    -> lista de las 876 preguntas (clip;id;pregunta)
 
 PASOS
   0) Copia TODOS estos archivos a la carpeta donde esta tu app.py (la misma).
@@ -54,6 +54,6 @@ PASOS
      sin estado guardado.
 
 NOTAS
-  - Solo cambian las 804 preguntas nuevas; el resto del juego (y las demas voces del presentador) queda igual.
+  - Solo cambian las 876 preguntas nuevas; el resto del juego (y las demas voces del presentador) queda igual.
   - Tras el cambio, las preguntas nuevas las leeras tu en lugar del presentador original.
   - Si PCSX2 diera problemas con alguna voz, dime el numero de clip y la rehacemos.

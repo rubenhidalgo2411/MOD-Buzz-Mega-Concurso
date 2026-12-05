@@ -2,7 +2,7 @@
 
 Mod para poner al día el *Buzz! El Mega Concurso* de PS2 (versión española, 2007):
 
-- **804 preguntas desfasadas sustituidas** por otras actuales (música, series, deporte, cine…).
+- **876 preguntas sustituidas**: 804 desfasadas por otras actuales (música, series, deporte, cine…) y 72 muy americanas o muy locales por otras que un español sabe.
 - **13 respuestas corregidas** (monumento más visitado, pichichi histórico, país más grande de África…).
 - **El presentador lee las preguntas nuevas con una voz clonada** (XTTS-v2), no hace falta grabar nada.
 - Comprobado en PCSX2.
@@ -31,7 +31,7 @@ El instalador comprueba que tu ISO es el original correcto y verifica cada paso;
 |---|---|
 | `INSTALAR.bat` | El instalador de un clic |
 | `datos/parche_textos.json` | Los textos que cambian (solo cambios, con una huella para comprobar tu ISO) |
-| `datos/voces_*.zip` | Los 804 clips de voz nuevos (formato `.vgp` del juego) |
+| `datos/voces_*.zip` | Los 876 clips de voz nuevos (formato `.vgp` del juego) |
 | `datos/preguntas_nuevas.csv` | Las preguntas nuevas, con respuesta correcta e incorrectas |
 | `datos/preguntas_a_leer.csv` | `clip;id;pregunta` (qué clip de voz corresponde a cada pregunta) |
 | `herramientas/` | Scripts de Python (solo librería estándar, salvo la generación de voz) |
@@ -58,7 +58,7 @@ Guías en `docs/`.
 
 - `ESPROUND.PAK` y `ESPSPEAK.PAK` son ZIP sin comprimir. Los textos van en tablas `.hdr` + `.hst` (Huffman) con registros `.rnd` de 28 bytes. Cada pregunta ocupa 5 cadenas: pregunta + 4 respuestas, y **la primera es la correcta** (el juego baraja las respuestas al mostrarlas).
 - Solo se pueden **sustituir** textos y voces existentes, no añadir ni quitar preguntas. Se cambiaron preguntas de solo texto (no las que dependen de foto, vídeo o canción).
-- Las voces son clips `.vgp` mono a 22 050 Hz; `crear_espspeak.py` sustituye los 804 correspondientes dentro de `ESPSPEAK.PAK`.
+- Las voces son clips `.vgp` mono a 22 050 Hz; `crear_espspeak.py` sustituye los 876 correspondientes dentro de `ESPSPEAK.PAK`.
 - `parchear_iso.py` actualiza el árbol ISO9660 (y Joliet si existe) y verifica el resultado releyendo y comparando hashes. El bloque UDF del disco **no** se modifica: PCSX2 lee ISO9660, pero PowerISO u otros pueden seguir mostrando tamaños y fechas antiguos.
 - El instalador comprueba que el `ESPROUND.PAK` de tu ISO es el original (huella SHA-256) y que el resultado coincide con el esperado antes de escribir nada.
 
